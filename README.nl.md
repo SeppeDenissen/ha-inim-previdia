@@ -43,9 +43,12 @@ ze apart toe; niet getest).
 
 ## Installeren
 
-**Met de Marketplace** (Home Assistant 2026.11 of nieuwer): ga naar Instellingen > Marketplace > *Toevoegen via link* (*Add from link*) en plak de
-link van deze repo. Daarvoor moet je Marketplace aan je GitHub-account koppelen. De
-Marketplace is de opvolger van HACS en zit in Home Assistant zelf.
+**Met de Marketplace** (Home Assistant 2026.11 of nieuwer): ga naar Instellingen > Marketplace,
+zoek **Inim Previdia** en installeer de integratie. In Home Assistant 2026.10 zoek je ze in HACS.
+De Marketplace is de opvolger van HACS en zit in Home Assistant zelf.
+
+Vind je ze niet? Kies in de Marketplace *Toevoegen via link* (*Add from link*) en plak de link van
+deze repo. Daarvoor moet je de Marketplace eerst aan je GitHub-account koppelen.
 
 **Met de hand:** kopieer `custom_components/inim_previdia` naar
 `/config/custom_components/inim_previdia` en herstart Home Assistant.
