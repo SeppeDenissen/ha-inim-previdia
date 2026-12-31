@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.zip
+*.csv
+.env
+secrets.yaml
+# Downloaded diagnostics and dumps from real installations
+diagnose*/
+*diagnostics*.json
+config_entry-*.json

@@ -1,0 +1,747 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Inim Previdia toevoegen",
+        "description": "Deze koppeling leest enkel, ze kan niets op de centrale wijzigen. Zet Modbus eerst aan in Previdia/Studio.",
+        "data": {
+          "model": "Type centrale",
+          "host": "IP-adres",
+          "port": "Poort",
+          "unit": "Modbus-adres (unit-ID)"
+        },
+        "data_description": {
+          "model": "Een verkeerd type geeft verkeerde statussen.",
+          "host": "Max en Ultra: de netwerkpoort op de FPMCPU (de CPU-module met het display), niet die van de IFMLAN."
+        }
+      },
+      "onderdelen": {
+        "title": "Wat zit er in deze {model}?",
+        "description": "Vul in wat er echt is. Zones en adressen die je niet invult, tellen wel mee in de tellers.",
+        "data": {
+          "lussen": "Aantal lussen",
+          "zones": "Zones in gebruik",
+          "groepen": "Groepen in gebruik",
+          "modules": "Aanwezige modules",
+          "uitbreidingen": "Aantal uitbreidingen PREVIDIA-M-EXP",
+          "sps": "Aantal voedingen SPS24x60G",
+          "io16": "Aantal modules IFM16IO",
+          "io4": "Aantal modules IFM4IO",
+          "relais4": "Aantal modules IFM4R",
+          "blusmodules": "Aantal blusmodules IFMEXT",
+          "voedingen": "Aantal voedingsmodules",
+          "ledmodules": "Aantal ledmodules FPMLED",
+          "gas": "Gemeten waarden uitlezen (gas, TWA)",
+          "interval": "Uitlezen om de (seconden)"
+        },
+        "data_description": {
+          "zones": "Bijvoorbeeld 1-40, of 1-10, 15, of alles. Leeg = alles bestaat in Home Assistant, maar staat uit.",
+          "groepen": "Bijvoorbeeld 1-40, of 1-10, 15, of alles. Leeg = alles bestaat in Home Assistant, maar staat uit.",
+          "gas": "Enkel de Micro geeft gemeten waarden door via Modbus. Ze zijn ruw: de eenheid is niet bekend.",
+          "io4": "Ook voor gasmelders met een 4-20 mA-uitgang. Je ziet hun status, niet de gemeten waarde."
+        }
+      },
+      "lussen": {
+        "title": "Melders per lus",
+        "description": "Vul per lus de adressen in van de melders, knoppen, modules en sirenes. Hoogstens {maximum} per lus. Ook gasmelders die op de lus zitten.",
+        "data": {
+          "lus1": "Lus 1: adressen in gebruik",
+          "lus2": "Lus 2: adressen in gebruik",
+          "lus3": "Lus 3: adressen in gebruik",
+          "lus4": "Lus 4: adressen in gebruik",
+          "lus5": "Lus 5: adressen in gebruik",
+          "lus6": "Lus 6: adressen in gebruik",
+          "lus7": "Lus 7: adressen in gebruik",
+          "lus8": "Lus 8: adressen in gebruik",
+          "lus9": "Lus 9: adressen in gebruik",
+          "lus10": "Lus 10: adressen in gebruik",
+          "lus11": "Lus 11: adressen in gebruik",
+          "lus12": "Lus 12: adressen in gebruik",
+          "lus13": "Lus 13: adressen in gebruik",
+          "lus14": "Lus 14: adressen in gebruik",
+          "lus15": "Lus 15: adressen in gebruik",
+          "lus16": "Lus 16: adressen in gebruik"
+        },
+        "data_description": {
+          "lus1": "Bijvoorbeeld 1-40, of 1-10, 15, of alles. Leeg = alles bestaat in Home Assistant, maar staat uit."
+        }
+      },
+      "reconfigure": {
+        "title": "Type of verbinding wijzigen",
+        "description": "Kies je een ander type, ga daarna ook naar Configureren om de onderdelen na te kijken.",
+        "data": {
+          "model": "Type centrale",
+          "host": "IP-adres",
+          "port": "Poort",
+          "unit": "Modbus-adres (unit-ID)"
+        },
+        "data_description": {
+          "host": "Max en Ultra: de netwerkpoort op de FPMCPU (de CPU-module met het display), niet die van de IFMLAN.",
+          "model": "Een verkeerd type geeft verkeerde statussen."
+        }
+      }
+    },
+    "error": {
+      "geen_verbinding": "Geen antwoord. Controleer het IP-adres, de kabel, of Modbus aan staat, en of geen ander programma verbonden is.",
+      "modbus_fout": "De centrale antwoordt met een Modbus-fout. Controleer het Modbus-adres en het type centrale.",
+      "ongeldige_nummers": "Gebruik nummers zoals 1-10, 15, of het woord alles.",
+      "te_veel": "Dat zijn meer adressen dan deze centrale per lus aankan."
+    },
+    "abort": {
+      "already_configured": "Deze centrale is al toegevoegd.",
+      "reconfigure_successful": "Instellingen gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "onderdelen": {
+        "title": "Wat zit er in deze {model}?",
+        "description": "Vul in wat er echt is. Zones en adressen die je niet invult, tellen wel mee in de tellers.",
+        "data": {
+          "lussen": "Aantal lussen",
+          "zones": "Zones in gebruik",
+          "groepen": "Groepen in gebruik",
+          "modules": "Aanwezige modules",
+          "uitbreidingen": "Aantal uitbreidingen PREVIDIA-M-EXP",
+          "sps": "Aantal voedingen SPS24x60G",
+          "io16": "Aantal modules IFM16IO",
+          "io4": "Aantal modules IFM4IO",
+          "relais4": "Aantal modules IFM4R",
+          "blusmodules": "Aantal blusmodules IFMEXT",
+          "voedingen": "Aantal voedingsmodules",
+          "ledmodules": "Aantal ledmodules FPMLED",
+          "gas": "Gemeten waarden uitlezen (gas, TWA)",
+          "interval": "Uitlezen om de (seconden)"
+        },
+        "data_description": {
+          "zones": "Bijvoorbeeld 1-40, of 1-10, 15, of alles. Leeg = alles bestaat in Home Assistant, maar staat uit.",
+          "groepen": "Bijvoorbeeld 1-40, of 1-10, 15, of alles. Leeg = alles bestaat in Home Assistant, maar staat uit.",
+          "gas": "Enkel de Micro geeft gemeten waarden door via Modbus. Ze zijn ruw: de eenheid is niet bekend.",
+          "io4": "Ook voor gasmelders met een 4-20 mA-uitgang. Je ziet hun status, niet de gemeten waarde."
+        }
+      },
+      "lussen": {
+        "title": "Melders per lus",
+        "description": "Vul per lus de adressen in van de melders, knoppen, modules en sirenes. Hoogstens {maximum} per lus. Ook gasmelders die op de lus zitten.",
+        "data": {
+          "lus1": "Lus 1: adressen in gebruik",
+          "lus2": "Lus 2: adressen in gebruik",
+          "lus3": "Lus 3: adressen in gebruik",
+          "lus4": "Lus 4: adressen in gebruik",
+          "lus5": "Lus 5: adressen in gebruik",
+          "lus6": "Lus 6: adressen in gebruik",
+          "lus7": "Lus 7: adressen in gebruik",
+          "lus8": "Lus 8: adressen in gebruik",
+          "lus9": "Lus 9: adressen in gebruik",
+          "lus10": "Lus 10: adressen in gebruik",
+          "lus11": "Lus 11: adressen in gebruik",
+          "lus12": "Lus 12: adressen in gebruik",
+          "lus13": "Lus 13: adressen in gebruik",
+          "lus14": "Lus 14: adressen in gebruik",
+          "lus15": "Lus 15: adressen in gebruik",
+          "lus16": "Lus 16: adressen in gebruik"
+        },
+        "data_description": {
+          "lus1": "Bijvoorbeeld 1-40, of 1-10, 15, of alles. Leeg = alles bestaat in Home Assistant, maar staat uit."
+        }
+      }
+    },
+    "error": {
+      "ongeldige_nummers": "Gebruik nummers zoals 1-10, 15, of het woord alles.",
+      "te_veel": "Dat zijn meer adressen dan deze centrale per lus aankan."
+    }
+  },
+  "device": {
+    "centrale": {
+      "name": "{naam}"
+    },
+    "modules": {
+      "name": "{naam} modules"
+    },
+    "zone": {
+      "name": "{naam} zones"
+    },
+    "groep": {
+      "name": "{naam} groepen"
+    },
+    "io": {
+      "name": "{naam} in- en uitgangen"
+    },
+    "timers": {
+      "name": "{naam} timers"
+    },
+    "kiezer": {
+      "name": "{naam} telefoonkiezer"
+    },
+    "com": {
+      "name": "{naam} COM-module"
+    },
+    "blussing": {
+      "name": "{naam} blusmodule"
+    },
+    "lus_nummer": {
+      "name": "{naam} lus {nummer}"
+    },
+    "blussing_nummer": {
+      "name": "{naam} blusmodule {nummer}"
+    },
+    "klem": {
+      "name": "{naam} klemmen"
+    },
+    "gas": {
+      "name": "{naam} gaswaarden"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm": {
+        "name": "Alarm"
+      },
+      "vooralarm": {
+        "name": "Vooralarm"
+      },
+      "vroege_waarschuwing": {
+        "name": "Vroege waarschuwing"
+      },
+      "storing": {
+        "name": "Storing"
+      },
+      "uitgeschakeld": {
+        "name": "Iets uitgeschakeld"
+      },
+      "sirenes_actief": {
+        "name": "Sirenes actief"
+      },
+      "sirenes_uitgeschakeld": {
+        "name": "Sirenes uitgeschakeld"
+      },
+      "sirenes_storing": {
+        "name": "Storing sirenes"
+      },
+      "nachtmodus": {
+        "name": "Nachtmodus"
+      },
+      "mute": {
+        "name": "Gedempt (mute)"
+      },
+      "onderzoek": {
+        "name": "Onderzoekstijd actief"
+      },
+      "zoemer_stil": {
+        "name": "Zoemer stilgezet"
+      },
+      "batterij_storing": {
+        "name": "Storing batterij"
+      },
+      "batterij_laag": {
+        "name": "Batterij bijna leeg"
+      },
+      "net_storing": {
+        "name": "Storing net (\"Fault on network\")"
+      },
+      "rt_netwerk": {
+        "name": "RT-netwerk"
+      },
+      "aardfout": {
+        "name": "Aardfout"
+      },
+      "rs485_1_storing": {
+        "name": "Storing +24V RS485-1"
+      },
+      "rs485_2_storing": {
+        "name": "Storing +24V RS485-2"
+      },
+      "centrale_alarm": {
+        "name": "Centrale in alarm"
+      },
+      "centrale_vooralarm": {
+        "name": "Centrale in vooralarm"
+      },
+      "centrale_melding": {
+        "name": "Centrale heeft melding"
+      },
+      "centrale_storing": {
+        "name": "Centrale in storing"
+      },
+      "centrale_uitgeschakeld": {
+        "name": "Centrale uitgeschakeld"
+      },
+      "io_print_storing": {
+        "name": "Storing I/O-print"
+      },
+      "dial_print_storing": {
+        "name": "Storing kiezerprint (C-DIAL)"
+      },
+      "led_module_storing": {
+        "name": "Storing LED-module"
+      },
+      "com_module_storing": {
+        "name": "Storing COM-module (C-COM)"
+      },
+      "voeding_storing": {
+        "name": "Storing voedingsmodule"
+      },
+      "gsm_storing": {
+        "name": "Storing GSM"
+      },
+      "pstn_storing": {
+        "name": "Storing PSTN"
+      },
+      "gprs_storing": {
+        "name": "Storing GPRS"
+      },
+      "alarmoproep_bezig": {
+        "name": "Alarmoproep bezig"
+      },
+      "storingsoproep_bezig": {
+        "name": "Storingsoproep bezig"
+      },
+      "alarmoproep_ok": {
+        "name": "Alarmoproep gelukt"
+      },
+      "alarmoproep_mislukt": {
+        "name": "Alarmoproep mislukt"
+      },
+      "storingsoproep_ok": {
+        "name": "Storingsoproep gelukt"
+      },
+      "storingsoproep_mislukt": {
+        "name": "Storingsoproep mislukt"
+      },
+      "sms_ok": {
+        "name": "Sms gelukt"
+      },
+      "sms_storing": {
+        "name": "Storing sms"
+      },
+      "oproepwachtrij_vol": {
+        "name": "Oproepwachtrij vol"
+      },
+      "monitoring_mislukt": {
+        "name": "Monitoring mislukt"
+      },
+      "alarmoproep_uit": {
+        "name": "Alarmoproep uitgeschakeld"
+      },
+      "storingsoproep_uit": {
+        "name": "Storingsoproep uitgeschakeld"
+      },
+      "infooproep_uit": {
+        "name": "Info-oproep uitgeschakeld"
+      },
+      "zwak_signaal": {
+        "name": "Zwak signaal"
+      },
+      "simkaart_storing": {
+        "name": "Storing simkaart"
+      },
+      "provider_weg": {
+        "name": "Provider niet beschikbaar"
+      },
+      "kiezer_print_storing": {
+        "name": "Storing kiezerprint"
+      },
+      "sia_storing": {
+        "name": "SIA-storing via ethernet"
+      },
+      "espa_storing": {
+        "name": "Storing ESPA 4.4.4"
+      },
+      "evac_storing": {
+        "name": "Storing EVAC"
+      },
+      "com_rs485_1_storing": {
+        "name": "Storing +24V RS485-1"
+      },
+      "com_rs485_2_storing": {
+        "name": "Storing +24V RS485-2"
+      },
+      "ethernetprocessor_weg": {
+        "name": "Ethernetprocessor niet aanwezig"
+      },
+      "evac_uitgeschakeld": {
+        "name": "EVAC uitgeschakeld"
+      },
+      "smart485_weg": {
+        "name": "Smart485In niet aanwezig"
+      },
+      "ww_verlies": {
+        "name": "WW-verlies"
+      },
+      "ww_werkt": {
+        "name": "WW werkt"
+      },
+      "ww_pad1_config": {
+        "name": "WW-pad 1 geconfigureerd"
+      },
+      "ww_pad2_config": {
+        "name": "WW-pad 2 geconfigureerd"
+      },
+      "ww_pad1_storing": {
+        "name": "Storing WW-pad 1"
+      },
+      "ww_pad2_storing": {
+        "name": "Storing WW-pad 2"
+      },
+      "blus_uitgeschakeld": {
+        "name": "Uitgeschakeld"
+      },
+      "blus_auto_uit": {
+        "name": "Automatisch uitgeschakeld"
+      },
+      "blus_manueel_uit": {
+        "name": "Manueel uitgeschakeld"
+      },
+      "blussing": {
+        "name": "Blussing actief"
+      },
+      "voorblussing": {
+        "name": "Voorblussing"
+      },
+      "blus_manuele_stop": {
+        "name": "Manuele stop"
+      },
+      "blus_auto_stop": {
+        "name": "Automatische stop"
+      },
+      "blus_storing": {
+        "name": "Storing"
+      },
+      "klep_open": {
+        "name": "Magneetventiel onderbroken"
+      },
+      "klep_kortsluiting": {
+        "name": "Magneetventiel kortsluiting"
+      },
+      "relais_actief": {
+        "name": "Relais actief"
+      },
+      "relais_uitgeschakeld": {
+        "name": "Relais uitgeschakeld"
+      },
+      "herinschakelen": {
+        "name": "Centrale herinschakelen (re-arm)"
+      },
+      "verbinding": {
+        "name": "Verbinding"
+      },
+      "lus_storing": {
+        "name": "Lus {nummer} gestoord"
+      },
+      "lus_uitgeschakeld": {
+        "name": "Lus {nummer} uitgeschakeld"
+      },
+      "module_storing": {
+        "name": "Storing {nummer}"
+      },
+      "voedingsmodule_storing": {
+        "name": "Storing voedingsmodule {nummer}"
+      },
+      "cpu_noodbedrijf": {
+        "name": "Storing noodprocessor"
+      },
+      "centrale_sirenes_actief": {
+        "name": "Sirenes van de centrale actief"
+      },
+      "centrale_sirenes_uitgeschakeld": {
+        "name": "Sirenes van de centrale uitgeschakeld"
+      },
+      "centrale_sirenes_storing": {
+        "name": "Storing sirenes van de centrale"
+      },
+      "vrijgave_open": {
+        "name": "Blusvrijgave onderbroken"
+      },
+      "vrijgave_kortsluiting": {
+        "name": "Blusvrijgave kortsluiting"
+      },
+      "voorblus_open": {
+        "name": "Voorblussing-uitgang onderbroken"
+      },
+      "voorblus_kortsluiting": {
+        "name": "Voorblussing-uitgang kortsluiting"
+      },
+      "stop_open": {
+        "name": "Stopknop onderbroken"
+      },
+      "stop_kortsluiting": {
+        "name": "Stopknop kortsluiting"
+      },
+      "druk_open": {
+        "name": "Drukschakelaar onderbroken"
+      },
+      "druk_kortsluiting": {
+        "name": "Drukschakelaar kortsluiting"
+      },
+      "manueel_open": {
+        "name": "Manuele blusknop onderbroken"
+      },
+      "manueel_kortsluiting": {
+        "name": "Manuele blusknop kortsluiting"
+      },
+      "stopuit_open": {
+        "name": "Stop-uitgang onderbroken"
+      },
+      "stopuit_kortsluiting": {
+        "name": "Stop-uitgang kortsluiting"
+      },
+      "hold_open": {
+        "name": "Hold-ingang onderbroken"
+      },
+      "hold_kortsluiting": {
+        "name": "Hold-ingang kortsluiting"
+      },
+      "sps_net": {
+        "name": "Voeding {nummer} netstoring"
+      },
+      "sps_aardfout": {
+        "name": "Voeding {nummer} aardfout"
+      },
+      "sps_batterij_weg": {
+        "name": "Voeding {nummer} batterij ontbreekt"
+      },
+      "sps_batterij_laag": {
+        "name": "Voeding {nummer} batterij bijna leeg"
+      },
+      "sps_batterij_zwak": {
+        "name": "Voeding {nummer} batterij zwak"
+      },
+      "sps_storing": {
+        "name": "Voeding {nummer} algemene storing"
+      },
+      "sps_weg": {
+        "name": "Voeding {nummer} ontbreekt"
+      },
+      "sps_a_overstroom": {
+        "name": "Voeding {nummer} uitgang A overstroom"
+      },
+      "sps_b_overstroom": {
+        "name": "Voeding {nummer} uitgang B overstroom"
+      },
+      "sps_c_overstroom": {
+        "name": "Voeding {nummer} uitgang C overstroom"
+      },
+      "sps_a_uit": {
+        "name": "Voeding {nummer} uitgang A uitgeschakeld"
+      },
+      "sps_b_uit": {
+        "name": "Voeding {nummer} uitgang B uitgeschakeld"
+      },
+      "sps_c_uit": {
+        "name": "Voeding {nummer} uitgang C uitgeschakeld"
+      },
+      "gsm_module_storing": {
+        "name": "Storing gsm-module"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "storing": "Storing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "normaal": "Normaal"
+        }
+      },
+      "zone": {
+        "name": "Zone {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "storing": "Storing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "rook_uitgeschakeld": "Rookdetectie uitgeschakeld",
+          "test": "Test",
+          "normaal": "Normaal"
+        }
+      },
+      "groep": {
+        "name": "Groep {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "normaal": "Normaal"
+        }
+      },
+      "io": {
+        "name": "I/O {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "storing": "Storing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "test": "Test",
+          "actief": "Actief",
+          "normaal": "Normaal"
+        }
+      },
+      "timer": {
+        "name": "Timer {nummer}",
+        "state": {
+          "actief": "Actief",
+          "uitgeschakeld": "Uitgeschakeld",
+          "normaal": "Normaal"
+        }
+      },
+      "toegangsniveau": {
+        "name": "Toegangsniveau (code)"
+      },
+      "icoon_alarm": {
+        "name": "Icoon alarmkiezer (code)"
+      },
+      "icoon_storing": {
+        "name": "Icoon storingskiezer (code)"
+      },
+      "timers_actief": {
+        "name": "Actieve timers"
+      },
+      "timers_uitgeschakeld": {
+        "name": "Uitgeschakelde timers"
+      },
+      "zones_alarm": {
+        "name": "Zones in alarm"
+      },
+      "melders_alarm": {
+        "name": "Melders in alarm"
+      },
+      "zones_vooralarm": {
+        "name": "Zones in vooralarm"
+      },
+      "melders_vooralarm": {
+        "name": "Melders in vooralarm"
+      },
+      "zones_storing": {
+        "name": "Zones in storing"
+      },
+      "melders_storing": {
+        "name": "Melders in storing"
+      },
+      "zones_uitgeschakeld": {
+        "name": "Zones uitgeschakeld"
+      },
+      "melders_uitgeschakeld": {
+        "name": "Melders uitgeschakeld"
+      },
+      "lus": {
+        "name": "Adres {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "storing": "Storing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "test": "Test",
+          "actief": "Actief",
+          "normaal": "Normaal"
+        }
+      },
+      "klem": {
+        "name": "Klem {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "storing": "Storing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "test": "Test",
+          "actief": "Actief",
+          "normaal": "Normaal"
+        }
+      },
+      "io16": {
+        "name": "IFM16IO {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "test": "Test",
+          "actief": "Actief",
+          "normaal": "Normaal"
+        }
+      },
+      "io4": {
+        "name": "IFM4IO {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Vooralarm",
+          "vroege_waarschuwing": "Vroege waarschuwing",
+          "storing": "Storing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "test": "Test",
+          "actief": "Actief",
+          "normaal": "Normaal"
+        }
+      },
+      "relais4": {
+        "name": "IFM4R {nummer}",
+        "state": {
+          "uitgeschakeld": "Uitgeschakeld",
+          "actief": "Actief",
+          "normaal": "Normaal"
+        }
+      },
+      "voedingen": {
+        "name": "Voedingsuitgang {nummer}",
+        "state": {
+          "storing": "Storing",
+          "uitgeschakeld": "Uitgeschakeld",
+          "actief": "Actief",
+          "normaal": "Normaal"
+        }
+      },
+      "gas": {
+        "name": "Gaswaarde {nummer}"
+      },
+      "twa1": {
+        "name": "TWA1 {nummer}"
+      },
+      "twa2": {
+        "name": "TWA2 {nummer}"
+      },
+      "twa3": {
+        "name": "TWA3 {nummer}"
+      },
+      "klemmen_alarm": {
+        "name": "Klemmen in alarm"
+      },
+      "klemmen_vooralarm": {
+        "name": "Klemmen in vooralarm"
+      },
+      "klemmen_storing": {
+        "name": "Klemmen in storing"
+      },
+      "klemmen_uitgeschakeld": {
+        "name": "Klemmen uitgeschakeld"
+      }
+    }
+  },
+  "selector": {
+    "model": {
+      "options": {
+        "micro": "Previdia Micro (zonder lussen)",
+        "c050": "Previdia Compact C050 (1 lus, 64 adressen)",
+        "c100": "Previdia Compact C100 (1 lus)",
+        "c200": "Previdia Compact C200 (2 lussen)",
+        "max": "Previdia Max (1 tot 16 lussen)",
+        "ultra": "Previdia Ultra (1 tot 16 lussen)"
+      }
+    },
+    "modules": {
+      "options": {
+        "kiezer": "Telefoonkiezer (C-DIAL of IFMDIAL)",
+        "com": "COM-module (PREVIDIA-C-COM)",
+        "blussing": "Blussing",
+        "ifmlan": "IFMLAN",
+        "ifmnet": "IFMNET"
+      }
+    }
+  }
+}

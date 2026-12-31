@@ -1,0 +1,747 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Inim Previdia",
+        "description": "This integration only reads, it cannot change anything on the panel. Enable Modbus in Previdia/Studio first.",
+        "data": {
+          "model": "Panel type",
+          "host": "IP address",
+          "port": "Port",
+          "unit": "Modbus address (unit ID)"
+        },
+        "data_description": {
+          "model": "A wrong type gives wrong statuses.",
+          "host": "Max and Ultra: the network port on the FPMCPU (the CPU module with the display), not the IFMLAN."
+        }
+      },
+      "onderdelen": {
+        "title": "What is in this {model}?",
+        "description": "Fill in what is really there. Zones and addresses you leave out still count in the counters.",
+        "data": {
+          "lussen": "Number of loops",
+          "zones": "Zones in use",
+          "groepen": "Groups in use",
+          "modules": "Installed modules",
+          "uitbreidingen": "Number of PREVIDIA-M-EXP expansions",
+          "sps": "Number of SPS24x60G power supplies",
+          "io16": "Number of IFM16IO modules",
+          "io4": "Number of IFM4IO modules",
+          "relais4": "Number of IFM4R modules",
+          "blusmodules": "Number of IFMEXT extinguishing modules",
+          "voedingen": "Number of power supply modules",
+          "ledmodules": "Number of FPMLED modules",
+          "gas": "Read measured values (gas, TWA)",
+          "interval": "Read every (seconds)"
+        },
+        "data_description": {
+          "zones": "For example 1-40, or 1-10, 15, or all. Empty = everything exists in Home Assistant but is disabled.",
+          "groepen": "For example 1-40, or 1-10, 15, or all. Empty = everything exists in Home Assistant but is disabled.",
+          "gas": "Only the Micro sends measured values over Modbus. They are raw: the unit is not known.",
+          "io4": "Also for gas detectors with a 4-20 mA output. You see their status, not the measured value."
+        }
+      },
+      "lussen": {
+        "title": "Detectors per loop",
+        "description": "For each loop, enter the addresses of the detectors, call points, modules and sounders. At most {maximum} per loop. Include gas detectors on the loop.",
+        "data": {
+          "lus1": "Loop 1: addresses in use",
+          "lus2": "Loop 2: addresses in use",
+          "lus3": "Loop 3: addresses in use",
+          "lus4": "Loop 4: addresses in use",
+          "lus5": "Loop 5: addresses in use",
+          "lus6": "Loop 6: addresses in use",
+          "lus7": "Loop 7: addresses in use",
+          "lus8": "Loop 8: addresses in use",
+          "lus9": "Loop 9: addresses in use",
+          "lus10": "Loop 10: addresses in use",
+          "lus11": "Loop 11: addresses in use",
+          "lus12": "Loop 12: addresses in use",
+          "lus13": "Loop 13: addresses in use",
+          "lus14": "Loop 14: addresses in use",
+          "lus15": "Loop 15: addresses in use",
+          "lus16": "Loop 16: addresses in use"
+        },
+        "data_description": {
+          "lus1": "For example 1-40, or 1-10, 15, or all. Empty = everything exists in Home Assistant but is disabled."
+        }
+      },
+      "reconfigure": {
+        "title": "Change type or connection",
+        "description": "If you choose another type, also open Configure afterwards to check the components.",
+        "data": {
+          "model": "Panel type",
+          "host": "IP address",
+          "port": "Port",
+          "unit": "Modbus address (unit ID)"
+        },
+        "data_description": {
+          "host": "Max and Ultra: the network port on the FPMCPU (the CPU module with the display), not the IFMLAN.",
+          "model": "A wrong type gives wrong statuses."
+        }
+      }
+    },
+    "error": {
+      "geen_verbinding": "No answer. Check the IP address, the cable, that Modbus is enabled and that no other program is connected.",
+      "modbus_fout": "The panel returns a Modbus error. Check the Modbus address and the panel type.",
+      "ongeldige_nummers": "Use numbers such as 1-10, 15, or the word all.",
+      "te_veel": "That is more addresses than this panel supports per loop."
+    },
+    "abort": {
+      "already_configured": "This panel is already configured.",
+      "reconfigure_successful": "Settings changed."
+    }
+  },
+  "options": {
+    "step": {
+      "onderdelen": {
+        "title": "What is in this {model}?",
+        "description": "Fill in what is really there. Zones and addresses you leave out still count in the counters.",
+        "data": {
+          "lussen": "Number of loops",
+          "zones": "Zones in use",
+          "groepen": "Groups in use",
+          "modules": "Installed modules",
+          "uitbreidingen": "Number of PREVIDIA-M-EXP expansions",
+          "sps": "Number of SPS24x60G power supplies",
+          "io16": "Number of IFM16IO modules",
+          "io4": "Number of IFM4IO modules",
+          "relais4": "Number of IFM4R modules",
+          "blusmodules": "Number of IFMEXT extinguishing modules",
+          "voedingen": "Number of power supply modules",
+          "ledmodules": "Number of FPMLED modules",
+          "gas": "Read measured values (gas, TWA)",
+          "interval": "Read every (seconds)"
+        },
+        "data_description": {
+          "zones": "For example 1-40, or 1-10, 15, or all. Empty = everything exists in Home Assistant but is disabled.",
+          "groepen": "For example 1-40, or 1-10, 15, or all. Empty = everything exists in Home Assistant but is disabled.",
+          "gas": "Only the Micro sends measured values over Modbus. They are raw: the unit is not known.",
+          "io4": "Also for gas detectors with a 4-20 mA output. You see their status, not the measured value."
+        }
+      },
+      "lussen": {
+        "title": "Detectors per loop",
+        "description": "For each loop, enter the addresses of the detectors, call points, modules and sounders. At most {maximum} per loop. Include gas detectors on the loop.",
+        "data": {
+          "lus1": "Loop 1: addresses in use",
+          "lus2": "Loop 2: addresses in use",
+          "lus3": "Loop 3: addresses in use",
+          "lus4": "Loop 4: addresses in use",
+          "lus5": "Loop 5: addresses in use",
+          "lus6": "Loop 6: addresses in use",
+          "lus7": "Loop 7: addresses in use",
+          "lus8": "Loop 8: addresses in use",
+          "lus9": "Loop 9: addresses in use",
+          "lus10": "Loop 10: addresses in use",
+          "lus11": "Loop 11: addresses in use",
+          "lus12": "Loop 12: addresses in use",
+          "lus13": "Loop 13: addresses in use",
+          "lus14": "Loop 14: addresses in use",
+          "lus15": "Loop 15: addresses in use",
+          "lus16": "Loop 16: addresses in use"
+        },
+        "data_description": {
+          "lus1": "For example 1-40, or 1-10, 15, or all. Empty = everything exists in Home Assistant but is disabled."
+        }
+      }
+    },
+    "error": {
+      "ongeldige_nummers": "Use numbers such as 1-10, 15, or the word all.",
+      "te_veel": "That is more addresses than this panel supports per loop."
+    }
+  },
+  "device": {
+    "centrale": {
+      "name": "{naam}"
+    },
+    "modules": {
+      "name": "{naam} modules"
+    },
+    "zone": {
+      "name": "{naam} zones"
+    },
+    "groep": {
+      "name": "{naam} groups"
+    },
+    "io": {
+      "name": "{naam} inputs and outputs"
+    },
+    "timers": {
+      "name": "{naam} timers"
+    },
+    "kiezer": {
+      "name": "{naam} dialler"
+    },
+    "com": {
+      "name": "{naam} COM module"
+    },
+    "blussing": {
+      "name": "{naam} extinguishing module"
+    },
+    "lus_nummer": {
+      "name": "{naam} loop {nummer}"
+    },
+    "blussing_nummer": {
+      "name": "{naam} extinguishing module {nummer}"
+    },
+    "klem": {
+      "name": "{naam} terminals"
+    },
+    "gas": {
+      "name": "{naam} gas values"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm": {
+        "name": "Alarm"
+      },
+      "vooralarm": {
+        "name": "Pre-alarm"
+      },
+      "vroege_waarschuwing": {
+        "name": "Early warning"
+      },
+      "storing": {
+        "name": "Fault"
+      },
+      "uitgeschakeld": {
+        "name": "Something disabled"
+      },
+      "sirenes_actief": {
+        "name": "Sounders active"
+      },
+      "sirenes_uitgeschakeld": {
+        "name": "Sounders disabled"
+      },
+      "sirenes_storing": {
+        "name": "Sounder fault"
+      },
+      "nachtmodus": {
+        "name": "Night mode"
+      },
+      "mute": {
+        "name": "Mute"
+      },
+      "onderzoek": {
+        "name": "Investigation"
+      },
+      "zoemer_stil": {
+        "name": "Buzzer silenced"
+      },
+      "batterij_storing": {
+        "name": "Battery fault"
+      },
+      "batterij_laag": {
+        "name": "Low battery"
+      },
+      "net_storing": {
+        "name": "Fault on network"
+      },
+      "rt_netwerk": {
+        "name": "RT network"
+      },
+      "aardfout": {
+        "name": "Earth fault"
+      },
+      "rs485_1_storing": {
+        "name": "Fault +24V RS485-1"
+      },
+      "rs485_2_storing": {
+        "name": "Fault +24V RS485-2"
+      },
+      "centrale_alarm": {
+        "name": "Control panel alarm"
+      },
+      "centrale_vooralarm": {
+        "name": "Control panel pre-alarm"
+      },
+      "centrale_melding": {
+        "name": "Control panel notification"
+      },
+      "centrale_storing": {
+        "name": "Control panel fault"
+      },
+      "centrale_uitgeschakeld": {
+        "name": "Control panel disabled"
+      },
+      "io_print_storing": {
+        "name": "I/O board fault"
+      },
+      "dial_print_storing": {
+        "name": "C-DIAL board fault"
+      },
+      "led_module_storing": {
+        "name": "LED module fault"
+      },
+      "com_module_storing": {
+        "name": "C-COM module fault"
+      },
+      "voeding_storing": {
+        "name": "Power supply module fault"
+      },
+      "gsm_storing": {
+        "name": "GSM fault"
+      },
+      "pstn_storing": {
+        "name": "PSTN fault"
+      },
+      "gprs_storing": {
+        "name": "GPRS fault"
+      },
+      "alarmoproep_bezig": {
+        "name": "Alarm call ongoing"
+      },
+      "storingsoproep_bezig": {
+        "name": "Fault call ongoing"
+      },
+      "alarmoproep_ok": {
+        "name": "Alarm call OK"
+      },
+      "alarmoproep_mislukt": {
+        "name": "Alarm call failed"
+      },
+      "storingsoproep_ok": {
+        "name": "Fault call OK"
+      },
+      "storingsoproep_mislukt": {
+        "name": "Fault call failed"
+      },
+      "sms_ok": {
+        "name": "SMS OK"
+      },
+      "sms_storing": {
+        "name": "SMS fault"
+      },
+      "oproepwachtrij_vol": {
+        "name": "Call queue full"
+      },
+      "monitoring_mislukt": {
+        "name": "Monitoring failed"
+      },
+      "alarmoproep_uit": {
+        "name": "Alarm call disabled"
+      },
+      "storingsoproep_uit": {
+        "name": "Fault call disabled"
+      },
+      "infooproep_uit": {
+        "name": "Info call disabled"
+      },
+      "zwak_signaal": {
+        "name": "Weak signal"
+      },
+      "simkaart_storing": {
+        "name": "SIM card fault"
+      },
+      "provider_weg": {
+        "name": "Provider unavailable"
+      },
+      "kiezer_print_storing": {
+        "name": "Dialler board fault"
+      },
+      "sia_storing": {
+        "name": "SIA fault over Ethernet"
+      },
+      "espa_storing": {
+        "name": "ESPA 4.4.4 fault"
+      },
+      "evac_storing": {
+        "name": "EVAC fault"
+      },
+      "com_rs485_1_storing": {
+        "name": "Fault +24V RS485-1"
+      },
+      "com_rs485_2_storing": {
+        "name": "Fault +24V RS485-2"
+      },
+      "ethernetprocessor_weg": {
+        "name": "Ethernet processor not present"
+      },
+      "evac_uitgeschakeld": {
+        "name": "EVAC disabled"
+      },
+      "smart485_weg": {
+        "name": "Smart485In not present"
+      },
+      "ww_verlies": {
+        "name": "WW loss"
+      },
+      "ww_werkt": {
+        "name": "WW functioning"
+      },
+      "ww_pad1_config": {
+        "name": "WW pathway 1 configuration"
+      },
+      "ww_pad2_config": {
+        "name": "WW pathway 2 configuration"
+      },
+      "ww_pad1_storing": {
+        "name": "WW pathway 1 fault"
+      },
+      "ww_pad2_storing": {
+        "name": "WW pathway 2 fault"
+      },
+      "blus_uitgeschakeld": {
+        "name": "Disabled"
+      },
+      "blus_auto_uit": {
+        "name": "Automatic disabled"
+      },
+      "blus_manueel_uit": {
+        "name": "Manual disabled"
+      },
+      "blussing": {
+        "name": "Extinction"
+      },
+      "voorblussing": {
+        "name": "Pre-extinction"
+      },
+      "blus_manuele_stop": {
+        "name": "Manual stop"
+      },
+      "blus_auto_stop": {
+        "name": "Automatic stop"
+      },
+      "blus_storing": {
+        "name": "Fault"
+      },
+      "klep_open": {
+        "name": "Electrovalve open circuit"
+      },
+      "klep_kortsluiting": {
+        "name": "Electrovalve short circuit"
+      },
+      "relais_actief": {
+        "name": "Relay active"
+      },
+      "relais_uitgeschakeld": {
+        "name": "Relay disabled"
+      },
+      "herinschakelen": {
+        "name": "Re-arm control panel"
+      },
+      "verbinding": {
+        "name": "Connection"
+      },
+      "lus_storing": {
+        "name": "Loop {nummer} fault"
+      },
+      "lus_uitgeschakeld": {
+        "name": "Loop {nummer} disabled"
+      },
+      "module_storing": {
+        "name": "{nummer} fault"
+      },
+      "voedingsmodule_storing": {
+        "name": "Power supply module {nummer} fault"
+      },
+      "cpu_noodbedrijf": {
+        "name": "Emergency CPU fault"
+      },
+      "centrale_sirenes_actief": {
+        "name": "Panel sounders active"
+      },
+      "centrale_sirenes_uitgeschakeld": {
+        "name": "Panel sounders disabled"
+      },
+      "centrale_sirenes_storing": {
+        "name": "Panel sounders fault"
+      },
+      "vrijgave_open": {
+        "name": "Released output open circuit"
+      },
+      "vrijgave_kortsluiting": {
+        "name": "Released output short circuit"
+      },
+      "voorblus_open": {
+        "name": "Pre-extinction output open circuit"
+      },
+      "voorblus_kortsluiting": {
+        "name": "Pre-extinction output short circuit"
+      },
+      "stop_open": {
+        "name": "Stop extinction input open circuit"
+      },
+      "stop_kortsluiting": {
+        "name": "Stop extinction input short circuit"
+      },
+      "druk_open": {
+        "name": "Pressure switch open circuit"
+      },
+      "druk_kortsluiting": {
+        "name": "Pressure switch short circuit"
+      },
+      "manueel_open": {
+        "name": "Manual extinction input open circuit"
+      },
+      "manueel_kortsluiting": {
+        "name": "Manual extinction input short circuit"
+      },
+      "stopuit_open": {
+        "name": "Stop extinction output open circuit"
+      },
+      "stopuit_kortsluiting": {
+        "name": "Stop extinction output short circuit"
+      },
+      "hold_open": {
+        "name": "Hold input open circuit"
+      },
+      "hold_kortsluiting": {
+        "name": "Hold input short circuit"
+      },
+      "sps_net": {
+        "name": "Power supply {nummer} mains fault"
+      },
+      "sps_aardfout": {
+        "name": "Power supply {nummer} earth fault"
+      },
+      "sps_batterij_weg": {
+        "name": "Power supply {nummer} battery missing"
+      },
+      "sps_batterij_laag": {
+        "name": "Power supply {nummer} low battery"
+      },
+      "sps_batterij_zwak": {
+        "name": "Power supply {nummer} inefficient battery"
+      },
+      "sps_storing": {
+        "name": "Power supply {nummer} generic fault"
+      },
+      "sps_weg": {
+        "name": "Power supply {nummer} missing"
+      },
+      "sps_a_overstroom": {
+        "name": "Power supply {nummer} output A overcurrent"
+      },
+      "sps_b_overstroom": {
+        "name": "Power supply {nummer} output B overcurrent"
+      },
+      "sps_c_overstroom": {
+        "name": "Power supply {nummer} output C overcurrent"
+      },
+      "sps_a_uit": {
+        "name": "Power supply {nummer} output A disabled"
+      },
+      "sps_b_uit": {
+        "name": "Power supply {nummer} output B disabled"
+      },
+      "sps_c_uit": {
+        "name": "Power supply {nummer} output C disabled"
+      },
+      "gsm_module_storing": {
+        "name": "GSM module fault"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "storing": "Fault",
+          "uitgeschakeld": "Disabled",
+          "normaal": "Normal"
+        }
+      },
+      "zone": {
+        "name": "Zone {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "storing": "Fault",
+          "uitgeschakeld": "Disabled",
+          "rook_uitgeschakeld": "Smoke detection disabled",
+          "test": "Test",
+          "normaal": "Normal"
+        }
+      },
+      "groep": {
+        "name": "Group {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "uitgeschakeld": "Disabled",
+          "normaal": "Normal"
+        }
+      },
+      "io": {
+        "name": "I/O {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "storing": "Fault",
+          "uitgeschakeld": "Disabled",
+          "test": "Test",
+          "actief": "Active",
+          "normaal": "Normal"
+        }
+      },
+      "timer": {
+        "name": "Timer {nummer}",
+        "state": {
+          "actief": "Active",
+          "uitgeschakeld": "Disabled",
+          "normaal": "Normal"
+        }
+      },
+      "toegangsniveau": {
+        "name": "Access level (code)"
+      },
+      "icoon_alarm": {
+        "name": "Alarm communicator icon (code)"
+      },
+      "icoon_storing": {
+        "name": "Fault communicator icon (code)"
+      },
+      "timers_actief": {
+        "name": "Active timers"
+      },
+      "timers_uitgeschakeld": {
+        "name": "Disabled timers"
+      },
+      "zones_alarm": {
+        "name": "Zones in alarm"
+      },
+      "melders_alarm": {
+        "name": "Detectors in alarm"
+      },
+      "zones_vooralarm": {
+        "name": "Zones in pre-alarm"
+      },
+      "melders_vooralarm": {
+        "name": "Detectors in pre-alarm"
+      },
+      "zones_storing": {
+        "name": "Zones in fault"
+      },
+      "melders_storing": {
+        "name": "Detectors in fault"
+      },
+      "zones_uitgeschakeld": {
+        "name": "Zones disabled"
+      },
+      "melders_uitgeschakeld": {
+        "name": "Detectors disabled"
+      },
+      "lus": {
+        "name": "Address {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "storing": "Fault",
+          "uitgeschakeld": "Disabled",
+          "test": "Test",
+          "actief": "Active",
+          "normaal": "Normal"
+        }
+      },
+      "klem": {
+        "name": "Terminal {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "storing": "Fault",
+          "uitgeschakeld": "Disabled",
+          "test": "Test",
+          "actief": "Active",
+          "normaal": "Normal"
+        }
+      },
+      "io16": {
+        "name": "IFM16IO {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "uitgeschakeld": "Disabled",
+          "test": "Test",
+          "actief": "Active",
+          "normaal": "Normal"
+        }
+      },
+      "io4": {
+        "name": "IFM4IO {nummer}",
+        "state": {
+          "alarm": "Alarm",
+          "vooralarm": "Pre-alarm",
+          "vroege_waarschuwing": "Early warning",
+          "storing": "Fault",
+          "uitgeschakeld": "Disabled",
+          "test": "Test",
+          "actief": "Active",
+          "normaal": "Normal"
+        }
+      },
+      "relais4": {
+        "name": "IFM4R {nummer}",
+        "state": {
+          "uitgeschakeld": "Disabled",
+          "actief": "Active",
+          "normaal": "Normal"
+        }
+      },
+      "voedingen": {
+        "name": "Power supply output {nummer}",
+        "state": {
+          "storing": "Fault",
+          "uitgeschakeld": "Disabled",
+          "actief": "Active",
+          "normaal": "Normal"
+        }
+      },
+      "gas": {
+        "name": "Gas value {nummer}"
+      },
+      "twa1": {
+        "name": "TWA1 {nummer}"
+      },
+      "twa2": {
+        "name": "TWA2 {nummer}"
+      },
+      "twa3": {
+        "name": "TWA3 {nummer}"
+      },
+      "klemmen_alarm": {
+        "name": "Terminals in alarm"
+      },
+      "klemmen_vooralarm": {
+        "name": "Terminals in pre-alarm"
+      },
+      "klemmen_storing": {
+        "name": "Terminals in fault"
+      },
+      "klemmen_uitgeschakeld": {
+        "name": "Terminals disabled"
+      }
+    }
+  },
+  "selector": {
+    "model": {
+      "options": {
+        "micro": "Previdia Micro (no loops)",
+        "c050": "Previdia Compact C050 (1 loop, 64 addresses)",
+        "c100": "Previdia Compact C100 (1 loop)",
+        "c200": "Previdia Compact C200 (2 loops)",
+        "max": "Previdia Max (1 to 16 loops)",
+        "ultra": "Previdia Ultra (1 to 16 loops)"
+      }
+    },
+    "modules": {
+      "options": {
+        "kiezer": "Dialler (C-DIAL or IFMDIAL)",
+        "com": "COM module (PREVIDIA-C-COM)",
+        "blussing": "Extinguishing",
+        "ifmlan": "IFMLAN",
+        "ifmnet": "IFMNET"
+      }
+    }
+  }
+}
